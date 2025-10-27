@@ -1,0 +1,202 @@
+import React, { useState, useEffect } from 'react';
+import PropTypes from 'prop-types';
+
+const FilterModal = ({ show, items, currentFilters, givenByOptions, onApply, onClear, onClose }) => {
+  const [filters, setFilters] = useState(currentFilters);
+
+  // Keep filters in sync with currentFilters prop
+  useEffect(() => {
+    setFilters(currentFilters);
+  }, [currentFilters, show]);
+
+  if (!show) return null;
+
+  return (
+    <div className="modal-overlay">
+      <div className="user-details-modal-content" style={{ position: 'relative' }}>
+        <button
+          style={{
+            position: 'absolute',
+            top: 12,
+            right: 12,
+            background: 'transparent',
+            border: 'none',
+            fontSize: '1.5rem',
+            cursor: 'pointer',
+            color: '#fff',
+            zIndex: 2,
+            transition: 'background 0.2s, color 0.2s',
+            borderRadius: '20%',
+            width: '36px',
+            height: '36px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center'
+          }}
+          aria-label="Close"
+          onClick={onClose}
+          onMouseDown={e => e.currentTarget.style.background = '#e0e0e0'}
+          onMouseUp={e => e.currentTarget.style.background = 'rgba(0,0,0,0.15)'}
+          onMouseLeave={e => {
+            e.currentTarget.style.background = 'transparent';
+            e.currentTarget.style.color = '#fff';
+          }}
+          onMouseEnter={e => {
+            e.currentTarget.style.background = '#e81123';
+            e.currentTarget.style.color = '#fff';
+          }}
+        >
+          &#10005;
+        </button>
+
+        <div className="modal-header">
+          <h2 className="modal-title" style={{ color: '#fff' }}>
+            <i className="fas fa-filter"></i>
+            Filter Distribution Records
+          </h2>
+        </div>
+
+        <div className="user-details-body">
+          <form onSubmit={(e) => {
+            e.preventDefault();
+            onApply(filters);
+          }}>
+            <div className="detail-row">
+              <div className="detail-item">
+                <div className="detail-icon">
+                  <i className="fas fa-calendar-alt"></i>
+                </div>
+                <div className="detail-content">
+                  <label htmlFor="monthFilter">Month:</label>
+                  <select
+                    id="monthFilter"
+                    className="filter-input"
+                    value={filters.month || ''}
+                    onChange={e => setFilters(prev => ({ ...prev, month: e.target.value || null }))}
+                  >
+                    <option value="">All Months</option>
+                    <option value="1">January</option>
+                    <option value="2">February</option>
+                    <option value="3">March</option>
+                    <option value="4">April</option>
+                    <option value="5">May</option>
+                    <option value="6">June</option>
+                    <option value="7">July</option>
+                    <option value="8">August</option>
+                    <option value="9">September</option>
+                    <option value="10">October</option>
+                    <option value="11">November</option>
+                    <option value="12">December</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="detail-item">
+                <div className="detail-icon">
+                  <i className="fas fa-calendar-alt"></i>
+                </div>
+                <div className="detail-content">
+                  <label htmlFor="yearFilter">Year:</label>
+                  <select
+                    id="yearFilter"
+                    className="filter-input"
+                    value={filters.year || new Date().getFullYear()}
+                    onChange={e => setFilters(prev => ({ ...prev, year: e.target.value || null }))}
+                  >
+                    {Array.from({ length: 5 }, (_, i) => {
+                      const year = new Date().getFullYear() - i;
+                      return (
+                        <option key={year} value={year}>
+                          {year}
+                        </option>
+                      );
+                    })}
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div className="detail-row">
+              <div className="detail-item">
+                <div className="detail-icon">
+                  <i className="fas fa-box"></i>
+                </div>
+                <div className="detail-content">
+                  <label htmlFor="itemFilter">Support Type:</label>
+                  <select
+                    id="itemFilter"
+                    className="filter-input"
+                    value={filters.item || ''}
+                    onChange={e => setFilters(prev => ({ ...prev, item: e.target.value || null }))}
+                  >
+                    <option value="">All Items</option>
+                    {items.map(item => (
+                      <option key={item.id} value={item.name}>
+                        {item.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+              
+              <div className="detail-item">
+                <div className="detail-icon">
+                  <i className="fas fa-hands-helping"></i>
+                </div>
+                <div className="detail-content">
+                  <label htmlFor="givenByFilter">Given By:</label>
+                  <select
+                    id="givenByFilter"
+                    className="filter-input"
+                    value={filters.givenBy || ''}
+                    onChange={e => setFilters(prev => ({ ...prev, givenBy: e.target.value || null }))}
+                  >
+                    <option value="">All Staff</option>
+                    {givenByOptions.map(staff => (
+                      <option key={staff.id} value={staff.id}>
+                        {staff.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div className="modal-footer">
+              <button
+                type="button"
+                className="button secondary"
+                onClick={() => {
+                  setFilters({
+                    month: null,
+                    year: new Date().getFullYear(),
+                    item: null,
+                    givenBy: null
+                  });
+                  onClear();
+                }}
+              >
+                Clear Filters
+              </button>
+              <button type="submit" className="button primary">
+                Apply Filters
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+FilterModal.propTypes = {
+  show: PropTypes.bool.isRequired,
+  items: PropTypes.array.isRequired,
+  currentFilters: PropTypes.object.isRequired,
+  givenByOptions: PropTypes.array.isRequired,
+  onApply: PropTypes.func.isRequired,
+  onClear: PropTypes.func.isRequired,
+  onClose: PropTypes.func.isRequired
+};
+
+export default FilterModal;

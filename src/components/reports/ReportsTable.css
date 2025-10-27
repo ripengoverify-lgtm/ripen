@@ -1,0 +1,94 @@
+.reports-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: transparent;
+  border-radius: 0; /* allow parent container to control rounding */
+}
+
+.reports-table th {
+  background-color: #347928; /* primary green */
+  color: white;
+  font-weight: 600;
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+  white-space: nowrap;
+}
+
+.reports-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+  background: white; /* use white rows to match Harvest Rankings */
+  color: #333; /* neutral text color for consistency */
+}
+
+.reports-table tr:hover {
+  background-color: #f8f9fa; /* subtle hover like rankings table */
+}
+
+/* Ensure table header looks like the Harvest Rankings header */
+.reports-table thead tr {
+  background-color: #347928;
+  color: white;
+}
+
+/* Rounded top corners for the header when table is inside a rounded container */
+.reports-table thead tr th:first-child {
+  border-top-left-radius: 8px;
+}
+.reports-table thead tr th:last-child {
+  border-top-right-radius: 8px;
+}
+
+.reports-table tr:last-child td {
+  border-bottom: none;
+}
+
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: capitalize;
+  display: inline-block;
+}
+
+/* Custom scrollbar for table */
+.reports-table::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.reports-table::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.reports-table::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.reports-table::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .reports-table {
+    font-size: 14px;
+  }
+
+  .reports-table th,
+  .reports-table td {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .reports-table th,
+  .reports-table td {
+    padding: 8px;
+    font-size: 12px;
+  }
+}

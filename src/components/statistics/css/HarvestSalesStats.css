@@ -1,0 +1,42 @@
+.harvest-sales-container {
+  margin-top: 2rem;
+  padding: 1rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.harvest-sales-chart {
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background: white;
+  border-radius: 8px;
+}
+
+.harvest-sales-table {
+  overflow-x: auto;
+}
+
+.harvest-sales-table table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  background: white;
+}
+
+.harvest-sales-table th,
+.harvest-sales-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.harvest-sales-table th {
+  background-color: #347928 !important;
+  font-weight: 600;
+  color: white;
+}
+
+.harvest-sales-table tbody tr:hover {
+  background-color: #f8f9fa;
+}

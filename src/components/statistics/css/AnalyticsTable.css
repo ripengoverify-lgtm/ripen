@@ -1,0 +1,102 @@
+.analytics-table-container {
+  margin: 20px 0;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+  overflow: hidden;
+}
+
+.analytics-table-title {
+  color: #347928;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.table-responsive {
+  overflow-x: auto;
+  margin: 0 -16px;
+  padding: 0 16px;
+}
+
+.analytics-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+  background-color: transparent;
+  font-size: 0.9rem;
+}
+
+.analytics-table th {
+  background-color: #f8f9fa;
+  color: #347928;
+  font-weight: 600;
+  padding: 12px;
+  text-align: left;
+  border-bottom: 2px solid #e9ecef;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.analytics-table th:hover {
+  background-color: #edf2ee;
+}
+
+.analytics-table td {
+  padding: 12px;
+  vertical-align: top;
+  border-bottom: 1px solid #e9ecef;
+  color: #333;
+}
+
+.analytics-table tr:hover td {
+  background-color: #f8f9fa;
+}
+
+.analytics-table tr:last-child td {
+  border-bottom: none;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #e9ecef;
+}
+
+.pagination button {
+  padding: 8px 16px;
+  border: 1px solid #347928;
+  background: white;
+  color: #347928;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination button:not(:disabled):hover {
+  background: #347928;
+  color: white;
+}
+
+.page-info {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.sort-indicator {
+  display: inline-block;
+  margin-left: 4px;
+  color: #347928;
+}

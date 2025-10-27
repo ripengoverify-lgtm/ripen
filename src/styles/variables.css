@@ -1,0 +1,23 @@
+:root {
+    --primary-color: #347928;
+    --secondary-color: #4CAF50;
+    --background-color: #fdfbeb;  /* Light cream background */
+    --surface-color: #FFFFFF;
+    --text-primary: #1a2b3c;
+    --text-secondary: #4b5563;
+    --link-color: #4F46E5;
+    --border-color: #e2e8f0;
+    --shadow-light: 0 2px 4px rgba(0,0,0,0.05);
+    --shadow-medium: 0 4px 8px rgba(0,0,0,0.08);
+    --shadow-heavy: 0 8px 16px rgba(0,0,0,0.12);
+    --gradient-primary: linear-gradient(-135deg, #347928, #4CAF50);
+    --gradient-welcome: var(--gradient-primary);
+    --header-bg: #347928;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --header-height: 76px;  /* Updated header height to match sidebar */
+    --sidebar-width: 280px;
+    --content-padding: 2.5rem;  /* Increased padding for more space */
+    --radius: 16px;
+    --radius-sm: 8px;
+    --section-gap: 2rem;  /* Gap between sections */
+}

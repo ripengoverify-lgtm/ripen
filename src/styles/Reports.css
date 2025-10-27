@@ -1,0 +1,264 @@
+.reports-container {
+  padding: 24px;
+  background-color: #f8fafc;
+  min-height: calc(100vh - 64px);
+}
+
+/* Search section */
+.search-section {
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.search-bar {
+  flex: 1;
+  padding: 12px 12px 12px 45px;
+  border: 1px solid #ddd;
+  border-radius: 24px;
+  font-size: 16px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #666;
+  z-index: 1;
+}
+
+.icon-btn {
+  background: #347928;
+  border: none;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.2s;
+}
+
+.icon-btn:hover {
+  background: #2b6420;
+}
+
+/* Tab bar */
+.tab-bar {
+  display: flex;
+  margin-bottom: 24px;
+  background: transparent;
+  border-bottom: 2px solid #347928;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 16px 24px;
+  cursor: pointer;
+  color: #666;
+  background: #f8f9fa;
+  border: none;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.2s;
+  border-radius: 12px 12px 0 0;
+}
+
+.tab.active {
+  background: #347928;
+  color: white;
+  font-weight: 600;
+}
+
+/* Stats section */
+.stats-row {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-around !important;
+  align-items: flex-start !important;
+  margin-bottom: 0 !important;
+  width: 100% !important;
+  flex-wrap: nowrap !important;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.stat-item {
+  text-align: center;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  gap: 4px;
+  max-width: 150px;
+}
+
+.stat-number {
+  font-size: 48px !important;
+  font-weight: bold !important;
+  line-height: 1 !important;
+  margin: 0 0 8px 0 !important;
+  display: block !important;
+}
+
+.stat-number.total { 
+    color: rgb(51, 51, 51) !important; /* Dark gray for total */
+}
+.stat-number.pending { 
+    color: rgb(255, 193, 7) !important; /* Yellow for pending */
+}
+.stat-number.ongoing { 
+    color: rgb(0, 183, 255) !important; /* Blue for ongoing */
+}
+.stat-number.resolved { 
+    color: rgb(40, 167, 69) !important; /* Green for resolved */
+}
+.stat-number.cancelled { 
+    color: rgb(220, 53, 69) !important; /* Red for cancelled */
+}
+
+.stat-label {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #666 !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Filter buttons */
+.filter-buttons {
+  display: flex;
+  gap: 8px;
+  margin: 20px 0;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 8px 24px;
+  border: none;
+  background: #303030;
+  border-radius: 24px;
+  cursor: pointer;
+  font-size: 14px;
+  color: white;
+  transition: all 0.2s;
+  text-transform: capitalize;
+  font-weight: 500;
+  min-width: 100px;
+  text-align: center;
+}
+
+.filter-btn.active {
+  background: #0d6efd;
+  color: white;
+}
+
+.filter-btn:hover:not(.active) {
+  opacity: 0.9;
+}
+
+/* Table */
+.table-container {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+
+.reports-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.reports-table th {
+  padding: 16px;
+  text-align: left;
+  font-weight: 600;
+  color: white;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.reports-table thead tr {
+  background-color: #347928; /* primary green header */
+}
+
+.reports-table td {
+  padding: 16px;
+  border-bottom: 1px solid #e9ecef;
+  background: white;
+  color: #333;
+}
+
+/* Specific overrides to make Harvest Sales table match Harvest Rankings exactly */
+.harvest-sales-table table {
+  width: 100%;
+  background-color: #fff; /* white card */
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.harvest-sales-table table thead tr {
+  background-color: #347928; /* green header */
+  color: white;
+}
+.harvest-sales-table table thead tr th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: white;
+}
+.harvest-sales-table table thead tr th:first-child {
+  border-top-left-radius: 8px;
+}
+.harvest-sales-table table thead tr th:last-child {
+  border-top-right-radius: 8px;
+}
+.harvest-sales-table table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #eee;
+  background: white;
+  color: #333;
+}
+
+.reports-table tr:last-child td {
+  border-bottom: none;
+}
+
+.status-badge {
+  padding: 6px 16px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.status-badge.pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status-badge.ongoing {
+  background: #cce5ff;
+  color: #0066cc;
+}
+
+.status-badge.resolved {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-badge.cancelled {
+  background: #f8d7da;
+  color: #721c24;
+}

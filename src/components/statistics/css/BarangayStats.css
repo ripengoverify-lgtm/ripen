@@ -1,0 +1,98 @@
+.barangay-stats {
+  padding: 20px;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto 2rem auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.barangay-table-container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: white;
+  margin: 0 auto;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.no-data {
+  padding: 20px;
+  text-align: center;
+  color: #666;
+}
+
+.barangay-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.barangay-table th {
+  background-color: #347928 !important;
+  color: white !important;
+  font-weight: 600;
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 2px solid #2e5d1a;
+  white-space: nowrap;
+}
+
+.barangay-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e9ecef;
+  color: #333;
+}
+
+.barangay-table tr:hover td {
+  background-color: #f8f9fa;
+}
+
+.barangay-table tr:last-child td {
+  border-bottom: none;
+}
+
+.barangay-table .rank {
+  font-weight: 600;
+  color: #347928;
+  text-align: center;
+}
+
+.barangay-table .total-harvest {
+  font-weight: 600;
+  color: #2e7d32;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  padding: 40px;
+}
+
+.loading {
+  color: #347928;
+  font-size: 1.1rem;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.error-container {
+  padding: 20px;
+  margin: 20px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.error-container h3 {
+  color: #d32f2f;
+  margin-bottom: 10px;
+}

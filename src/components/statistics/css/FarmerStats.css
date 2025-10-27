@@ -1,0 +1,180 @@
+.farmer-stats {
+  padding: 20px;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto 2rem auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.farmer-table-container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: white;
+  margin: 0 auto;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.no-data {
+  padding: 20px;
+  text-align: center;
+  color: #666;
+}
+
+.farmer-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.farmer-table th {
+  background-color: #347928 !important;
+  color: white !important;
+  font-weight: 600;
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 2px solid #2e5d1a;
+  white-space: nowrap;
+}
+
+.farmer-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e9ecef;
+  color: #333;
+}
+
+.farmer-table td {
+  transition: background-color 0.2s ease;
+}
+
+.farmer-table tr:hover td {
+  background-color: #f8f9fa;
+}
+
+.farmer-table tr:last-child td {
+  border-bottom: none;
+}
+
+.farmer-table .rank {
+  font-weight: 600;
+  color: #347928;
+  text-align: center;
+  width: 80px;
+}
+
+.farmer-table .total-harvest {
+  font-weight: 600;
+  text-align: right;
+  color: #2d5aa0;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  color: #347928;
+  transition: opacity 0.3s ease;
+}
+
+.loading {
+  font-size: 1.1rem;
+  color: #347928;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+.error-container {
+  padding: 20px;
+  margin: 20px;
+  background-color: #fff3f3;
+  border: 1px solid #ffcdd2;
+  border-radius: 4px;
+  color: #d32f2f;
+}
+
+.error-container h3 {
+  margin-top: 0;
+  color: #d32f2f;
+}
+
+.period-controls {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.period-controls select {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 2px solid #347928;
+  color: #347928;
+  background: white;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.period-controls select:hover {
+  border-color: #2e5d1a;
+}
+
+.period-controls select:focus {
+  outline: none;
+  border-color: #2e5d1a;
+  box-shadow: 0 0 0 3px rgba(52, 121, 40, 0.1);
+}
+
+/* Custom scrollbar */
+.farmer-table-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.farmer-table-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.farmer-table-container::-webkit-scrollbar-thumb {
+  background: #347928;
+  border-radius: 4px;
+}
+
+.farmer-table-container::-webkit-scrollbar-thumb:hover {
+  background: #2e5d1a;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .farmer-stats {
+    padding: 16px;
+    margin: 0 10px;
+  }
+  
+  .period-controls {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .period-controls select {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .farmer-table th,
+  .farmer-table td {
+    padding: 8px;
+    font-size: 0.8rem;
+  }
+}

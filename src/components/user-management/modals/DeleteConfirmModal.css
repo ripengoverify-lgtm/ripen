@@ -1,0 +1,89 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.delete-confirm {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 0;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.delete-confirm h3 {
+  margin: 0;
+  padding: 20px 24px;
+  font-size: 22px;
+  font-weight: 500;
+  color: white;
+  background-color: #347928;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.delete-confirm .modal-body {
+  padding: 24px;
+}
+
+.delete-confirm p {
+  margin: 0;
+  color: #4b5563;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.delete-confirm p:first-of-type {
+  margin-bottom: 4px;
+}
+
+.delete-confirm p:last-of-type {
+  margin-bottom: 0;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px 24px;
+  border-top: 1px solid #eee;
+  margin-top: 20px;
+}
+
+.modal-actions button {
+  min-width: 100px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.modal-actions button:first-child {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.modal-actions button:first-child:hover {
+  background: #e5e7eb;
+}
+
+.modal-actions button:last-child {
+  background: #dc2626;
+  color: white;
+}
+
+.modal-actions button:last-child:hover {
+  background: #b91c1c;
+}

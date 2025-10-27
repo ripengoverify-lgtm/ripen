@@ -1,0 +1,124 @@
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: var(--background-color);
+    padding: 32px 24px;
+    border-radius: 12px;
+    max-width: 500px;
+    width: 90%;
+    margin: auto;
+    box-shadow: 0 2px 16px rgba(52, 121, 40, 0.15);
+    border: 2px solid var(--primary-color);
+    color: #222;
+    position: relative;
+}
+
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: transparent;
+    border: none;
+    font-size: 22px;
+    color: var(--primary-color);
+    cursor: pointer;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.modal-terms-content {
+    max-height: 320px;
+    overflow-y: auto;
+    text-align: left;
+    font-size: 15px;
+    line-height: 1.6;
+    padding-right: 8px;
+    margin: 16px 0;
+}
+
+.terms-header {
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+}
+
+.modal-terms-content ol {
+    padding-left: 20px;
+}
+
+.modal-terms-content li {
+    margin-bottom: 12px;
+}
+
+.modal-checkbox {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.modal-checkbox input[type="checkbox"] {
+    accent-color: var(--primary-color);
+}
+
+.modal-checkbox label {
+    cursor: pointer;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.modal-actions {
+    margin-top: 18px;
+    text-align: right;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.modal-button {
+    border: none;
+    border-radius: 6px;
+    padding: 8px 22px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal-button.cancel {
+    background: #ccc;
+    color: #222;
+}
+
+.modal-button.proceed {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+/* Scrollbar styles */
+.modal-terms-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.modal-terms-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.modal-terms-content::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}
+
+.modal-terms-content::-webkit-scrollbar-thumb:hover {
+    background: #2a6321;
+}

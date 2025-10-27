@@ -1,0 +1,277 @@
+/* Reports Tab Styles */
+.reports-tab {
+  padding: 20px;
+  background: white;
+}
+
+.reports-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #347928;
+}
+
+.reports-header h3,
+.distributions-header h3 {
+  margin: 0;
+  color: #347928;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.reports-count,
+.distributions-count {
+  background: #347928;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.reports-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: calc(85vh - 350px);
+  overflow-y: auto;
+}
+
+.report-card {
+  background: #f8f9fa;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #347928;
+  border-radius: 8px;
+  padding: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.report-card:hover {
+  background: #f0fdf4;
+  border-left-color: #2a6320;
+  transform: translateX(4px);
+  box-shadow: 0 2px 8px rgba(52, 121, 40, 0.15);
+}
+
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.report-id {
+  font-family: monospace;
+  font-weight: 700;
+  color: #347928;
+  font-size: 14px;
+}
+
+.report-type {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 8px;
+}
+
+.report-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.report-date i {
+  color: #347928;
+}
+
+/* Distributions Tab Styles */
+.distributions-tab {
+  padding: 20px;
+  background: white;
+}
+
+.distributions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #347928;
+}
+
+.distributions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: calc(85vh - 350px);
+  overflow-y: auto;
+}
+
+.distribution-card {
+  background: #f8f9fa;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #347928;
+  border-radius: 8px;
+  padding: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.distribution-card:hover {
+  background: #f0fdf4;
+  border-left-color: #2a6320;
+  transform: translateX(4px);
+  box-shadow: 0 2px 8px rgba(52, 121, 40, 0.15);
+}
+
+.distribution-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.support-type {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.support-type i {
+  color: #347928;
+}
+
+.quantity-badge {
+  background: #347928;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.distribution-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.distribution-details .detail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.distribution-details .detail i {
+  color: #347928;
+  width: 14px;
+}
+
+.distribution-remarks {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  color: #475569;
+  font-style: italic;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.distribution-remarks i {
+  color: #347928;
+  margin-top: 2px;
+}
+
+/* Status Badges */
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.badge-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge-ongoing {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.badge-resolved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge-cancelled {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* Loading and Empty States */
+.loading-state,
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: #64748b;
+}
+
+.loading-state i {
+  font-size: 32px;
+  color: #347928;
+  margin-bottom: 12px;
+}
+
+.empty-state i {
+  font-size: 48px;
+  color: #cbd5e1;
+  margin-bottom: 16px;
+}
+
+.loading-state p,
+.empty-state p {
+  margin: 0;
+  font-size: 14px;
+  color: #64748b;
+}
+
+/* Scrollbar Styling */
+.reports-list::-webkit-scrollbar,
+.distributions-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.reports-list::-webkit-scrollbar-track,
+.distributions-list::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 10px;
+}
+
+.reports-list::-webkit-scrollbar-thumb,
+.distributions-list::-webkit-scrollbar-thumb {
+  background: #347928;
+  border-radius: 10px;
+}
+
+.reports-list::-webkit-scrollbar-thumb:hover,
+.distributions-list::-webkit-scrollbar-thumb:hover {
+  background: #2a6320;
+}

@@ -1,0 +1,215 @@
+.search-section {
+  margin: 0 0 20px 0;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-bar {
+  flex: 1;
+  padding: 12px 12px 12px 45px;
+  border: 1px solid #ddd;
+  border-radius: 24px;
+  font-size: 16px;
+  background: #fff url('data:image/svg+xml,<svg xmlns="http://www.w3.org/svg/2000" viewBox="0 0 24 24" fill="%23999"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 0 0 1.48-5.34c-.47-2.78-2.79-5-5.59-5.34a6.505 6.505 0 0 0-7.27 7.27c.34 2.8 2.56 5.12 5.34 5.59a6.5 6.5 0 0 0 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>') no-repeat 15px center;
+  background-size: 20px;
+}
+
+.table-container {
+  background: var(--surface-color);
+  border-radius: 12px;
+  box-shadow: var(--shadow-light);
+  padding: 1.5rem 1rem;
+  margin-bottom: 2rem;
+  overflow-x: auto;
+}
+
+.user-table,
+.stats-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: transparent;
+}
+
+.user-table th,
+.stats-table th {
+  background: var(--primary-color);
+  color: var(--white);
+  font-weight: 600;
+  padding: 12px 10px;
+  text-align: left;
+}
+
+.user-table td,
+.stats-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+/* Delete Modal styles moved to DeleteConfirmModal.css */
+
+.user-table tr:last-child td,
+.stats-table tr:last-child td {
+  border-bottom: none;
+}
+
+.table-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.stats-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 0.95em;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  background: #f3f3f3;
+  color: #555;
+}
+
+.admin-badge {
+  background: var(--primary-color);
+  color: #fff;
+}
+
+.user-badge {
+  background: #e0e0e0;
+  color: var(--primary-color);
+}
+
+.active-badge {
+  background: #e6f9e6;
+  color: #2e7d32;
+  border: 1px solid #b6eab6;
+}
+
+.inactive-badge {
+  background: #ffeaea;
+  color: #c0392b;
+  border: 1px solid #f5b7b1;
+}
+
+.action-button {
+  background: none !important;
+  border: none;
+  color: var(--primary-color) !important;
+  padding: 6px 10px !important;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+  font-size: 1em !important;
+  display: flex;
+  align-items: center;
+  min-width: auto !important;
+}
+
+.action-button:hover {
+  background: #f0f0f0 !important;
+  color: #1d4d1d !important;
+}
+
+/* Modal styles */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+.modal.show {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.modal-content {
+  background: var(--surface-color);
+  padding: 2rem;
+  border-radius: var(--radius);
+  max-width: 500px;
+  width: 90%;
+  position: relative;
+  z-index: 1;
+  box-shadow: var(--shadow-medium);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.modal-header i {
+  font-size: 1.5rem;
+  color: var(--primary-color);
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--text-primary);
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.profile-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: var(--radius-sm);
+}
+
+.profile-item i {
+  color: var(--primary-color);
+  font-size: 1.2rem;
+}
+
+.profile-label {
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-right: 0.5rem;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.modal .action-button {
+  background: var(--primary-color) !important;
+  color: white !important;
+  padding: 0.75rem 1.5rem !important;
+}
+
+.modal .action-button:hover {
+  background: var(--primary-dark) !important;
+  color: white !important;
+}

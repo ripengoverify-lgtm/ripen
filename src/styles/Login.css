@@ -1,0 +1,379 @@
+@import './common.css';
+
+:root {
+    --primary-color: #347928;
+    --secondary-color: #FCCD2A;
+    --background-color: #FFFBE6;
+    --divider-color: #99B994;
+}
+
+.table-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width: 100vw;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+.table-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width: 100vw;
+    padding: 0;
+    margin: 0;
+    background: none;
+}
+
+.table-column {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+.table-column {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.remember-forgot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.remember-me input[type="checkbox"] {
+    margin: 0;
+}
+
+.remember-me label {
+    color: #666;
+    cursor: pointer;
+}
+
+.forgot-link {
+    color: #666;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.login-box {
+    max-width: 400px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+
+.login-box h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-align: center;
+    color: var(--primary-color);
+}
+
+
+/* Center the login page and fix background color */
+
+
+.table-container {
+    min-height: 100vh;
+    min-width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+}
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px; /* reduced space above Password */
+    color: var(--primary-color);
+    font-weight: 500;
+    font-size: 14px;
+}
+
+/* Unified input styles so password toggle doesn't look like two fields */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input {
+    width: 100%;
+    padding: 12px 40px 12px 16px; /* space for eye icon */
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    margin: 8px 0;
+}
+
+.remember-me input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+}
+
+.remember-me-label {
+    display: inline-block !important;
+    margin-left: 8px !important;
+    font-size: 14px !important;
+    color: var(--primary-color) !important;
+    font-weight: 500 !important;
+    cursor: pointer;
+    user-select: none;
+}
+
+.password-input {
+    position: relative;
+    width: 100%;
+}
+
+/* Eye toggle button fixed in place, no resizing issue */
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #666;
+    padding: 0;
+    height: 24px;
+    width: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Forgot password only, no Remember me */
+.remember-forgot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+    font-size: 14px;
+    color: #666;
+}
+
+.login-button {
+    width: 100%;
+    padding: 15px;
+    background-color: #FCCD2A;
+    color: var(--primary-color);
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    cursor: pointer;
+    position: relative;
+    margin: 15px 0;
+}
+
+.login-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid #ffffff;
+    border-top: 3px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.signup-link {
+    text-align: center;
+}
+
+.signup-link a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+/* Verification Required Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.verification-required-modal {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-icon {
+    font-size: 64px;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.modal-icon i {
+    background: #f0f8f0;
+    padding: 25px;
+    border-radius: 50%;
+}
+
+.verification-required-modal h2 {
+    color: var(--primary-color);
+    margin: 0 0 15px 0;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.verification-required-modal p {
+    color: #666;
+    line-height: 1.6;
+    margin: 10px 0 25px 0;
+    font-size: 15px;
+}
+
+.verify-email-button {
+    background-color: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 40px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.verify-email-button:hover {
+    background-color: #256628;
+}
+
+.snackbar {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 24px;
+    border-radius: 4px;
+    color: white;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.snackbar.error {
+    background-color: #dc3545;
+}
+
+.snackbar.success {
+    background-color: #347928;
+}
+
+.auth-logo {
+    width: 120px;
+    margin: 0 auto 20px;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .login-box {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-box h1 {
+        font-size: 20px;
+    }
+    input[type="text"],
+    input[type="password"],
+    input[type="email"],
+    input {
+        font-size: 14px;
+        height: 42px;
+    }
+    .login-button {
+        font-size: 16px;
+        padding: 12px;
+    }
+    .auth-logo {
+        width: 96px;
+        margin-bottom: 12px;
+    }
+}

@@ -1,0 +1,424 @@
+import React, { useEffect, useState } from 'react';import React, { useEffect, useState } from 'react';
+
+
+
+const SupportTypeTable = () => {const SupportTypeTable = () => {
+
+  const [data, setData] = useState([]);  const [data, setData] = useState([]);
+
+  const [loading, setLoading] = useState(true);  const [loading, setLoading] = useState(true);
+
+  const [period, setPeriod] = useState('yearly');  const [period, setPeriod] = useState('yearly');
+
+  const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());  const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
+
+  const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth());  const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth());
+
+  const [barangayList, setBarangayList] = useState([]);
+
+  useEffect(() => {  const [selectedBarangay, setSelectedBarangay] = useState('all');
+
+    // Fetch distributions and aggregate by support type with period filters
+
+    fetch('https://harvesttogo.is-great.org/back/get/get_distributions.php')  // Fetch barangay list
+
+      .then(res => res.json())  useEffect(() => {
+
+      .then(res => {    fetch('https://harvesttogo.is-great.org/back/get/fetch_barangays.php')
+
+        if (res.success && res.distributions) {      .then(res => res.json())
+
+          // Apply period filter      .then(res => {
+
+          let fromDate = new Date();        if (res.success) {
+
+          if (period === 'yearly') {          setBarangayList(res.barangays || []);
+
+            fromDate = new Date(selectedYear, 0, 1);        }
+
+          } else if (period === 'monthly') {      })
+
+            fromDate = new Date(selectedYear, selectedMonth, 1);      .catch(err => console.error('Error fetching barangays:', err));
+
+          }  }, []);
+
+
+
+          const filtered = res.distributions.filter(d => {  useEffect(() => {
+
+            const date = new Date(d.date_given);    // Fetch distributions and aggregate by support type with period filters
+
+            return date >= fromDate;    fetch('https://harvesttogo.is-great.org/back/get/get_distributions.php')
+
+          });      .then(res => res.json())
+
+      .then(res => {
+
+          // Aggregate quantities by support type        if (res.success && res.distributions) {
+
+          const agg = {};          // Apply period filter similar to ReportsStats
+
+          filtered.forEach(d => {          let fromDate = new Date();
+
+            if (!agg[d.support_type]) agg[d.support_type] = 0;          if (period === 'yearly') {
+
+            agg[d.support_type] += d.quantity;            fromDate = new Date(selectedYear, 0, 1);
+
+          });          } else if (period === 'monthly') {
+
+          // Convert to array            fromDate = new Date(selectedYear, selectedMonth, 1);
+
+          const result = Object.entries(agg).map(([type, qty]) => ({          }
+
+            type,
+
+            quantity: Math.round(qty * 100) / 100 // round to 2 decimals          const filtered = res.distributions.filter(d => {
+
+          }));            const date = new Date(d.date_given);
+
+          setData(result);            const matchesDate = date >= fromDate;
+
+        } else {            const matchesBarangay = selectedBarangay === 'all' || d.barangay === selectedBarangay;
+
+          setData([]);            return matchesDate && matchesBarangay;
+
+        }          });
+
+        setLoading(false);
+
+      })          // Aggregate quantities by support type
+
+      .catch(err => {          const agg = {};
+
+        console.error('Error fetching distributions:', err);          filtered.forEach(d => {
+
+        setData([]);            if (!agg[d.support_type]) agg[d.support_type] = 0;
+
+        setLoading(false);            agg[d.support_type] += d.quantity;
+
+      });          });
+
+  }, [period, selectedYear, selectedMonth]);          // Convert to array
+
+          const result = Object.entries(agg).map(([type, qty]) => ({
+
+  return (            type,
+
+    <div style={{            quantity: Math.round(qty * 100) / 100 // round to 2 decimals
+
+      maxWidth: 600,          }));
+
+      margin: '0 auto',          setData(result);
+
+      background: '#fff',        } else {
+
+      borderRadius: 18,          setData([]);
+
+      boxShadow: '0 2px 8px rgba(0,0,0,0.10)',        }
+
+      padding: '1.5rem 1.2rem 1.2rem 1.2rem',        setLoading(false);
+
+      minHeight: 180,      });
+
+      display: 'flex',  }, [period, selectedYear, selectedMonth, selectedWeek, selectedBarangay]);
+
+      flexDirection: 'column',
+
+      alignItems: 'center',  return (
+
+    }}>    <div style={{
+
+      <h3 style={{       maxWidth: 600,
+
+        width: '100%',       margin: '0 auto',
+
+        textAlign: 'center',       background: '#fff',
+
+        color: '#347928',       borderRadius: 18,
+
+        fontWeight: 600,       boxShadow: '0 2px 8px rgba(0,0,0,0.10)',
+
+        marginBottom: 12,      padding: '1.5rem 1.2rem 1.2rem 1.2rem',
+
+        paddingBottom: '10px',      minHeight: 180,
+
+        borderBottom: '1.5px solid #e5e7eb'      display: 'flex',
+
+      }}>Support Type Distribution</h3>      flexDirection: 'column',
+
+      alignItems: 'center',
+
+      {/* Period Filters */}    }}>
+
+      <div style={{ width: '100%', marginBottom: 20 }}>      <h3 style={{ 
+
+        <div style={{ display: 'flex', gap: '8px' }}>        width: '100%', 
+
+          <select        textAlign: 'center', 
+
+            value={period}        color: '#347928', 
+
+            onChange={(e) => setPeriod(e.target.value)}        fontWeight: 600, 
+
+            style={{        marginBottom: 12,
+
+              flex: 1,        paddingBottom: '10px',
+
+              height: '40px',        borderBottom: '1.5px solid #e5e7eb'
+
+              padding: '8px 12px',      }}>Support Type Distribution</h3>
+
+              backgroundColor: 'white',
+
+              border: '1px solid #e2e8f0',      {/* Filters */}
+
+              borderRadius: '6px',      <div style={{ width: '100%', marginBottom: 20 }}>
+
+              color: '#1e293b',        <div style={{ display: 'flex', gap: '8px' }}>
+
+              fontSize: '14px',          {/* Period dropdown */}
+
+              appearance: 'none',          <select
+
+              backgroundImage: 'url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3e%3cpolyline points=\'6 9 12 15 18 9\'%3e%3c/polyline%3e%3c/svg%3e")',            value={period}
+
+              backgroundRepeat: 'no-repeat',            onChange={(e) => setPeriod(e.target.value)}
+
+              backgroundPosition: 'right 12px center',            style={{
+
+              backgroundSize: '16px'              flex: 1,
+
+            }}              height: '40px',
+
+          >              padding: '8px 12px',
+
+            <option value="yearly">Yearly</option>              backgroundColor: 'white',
+
+            <option value="monthly">Monthly</option>              border: '1px solid #e2e8f0',
+
+          </select>              borderRadius: '6px',
+
+              color: '#1e293b',
+
+          <select              fontSize: '14px',
+
+            value={selectedYear}              height: '40px'
+
+            onChange={(e) => setSelectedYear(Number(e.target.value))}            }}
+
+            style={{          >
+
+              flex: 1,            <option value="all">All Barangays</option>
+
+              height: '40px',            {barangayList.map(barangay => (
+
+              padding: '8px 12px',              <option key={barangay.id || barangay.name} value={barangay.name}>
+
+              backgroundColor: 'white',                {barangay.name}
+
+              border: '1px solid #e2e8f0',              </option>
+
+              borderRadius: '6px',            ))}
+
+              color: '#1e293b',          </select>
+
+              fontSize: '14px',        </div>
+
+              appearance: 'none',
+
+              backgroundImage: 'url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3e%3cpolyline points=\'6 9 12 15 18 9\'%3e%3c/polyline%3e%3c/svg%3e")',        {/* Period Filter */}
+
+              backgroundRepeat: 'no-repeat',        <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
+
+              backgroundPosition: 'right 12px center',          {/* Period filter */}
+
+              backgroundSize: '16px'          <select
+
+            }}            value={period}
+
+          >            onChange={(e) => setPeriod(e.target.value)}
+
+            <option value={2025}>2025</option>            style={{
+
+            <option value={2024}>2024</option>              flex: 1,
+
+            <option value={2023}>2023</option>              height: '40px',
+
+          </select>              padding: '8px 12px',
+
+              backgroundColor: 'white',
+
+          {period === 'monthly' && (              border: '1px solid #e2e8f0',
+
+            <select              borderRadius: '6px',
+
+              value={selectedMonth}              color: '#1e293b',
+
+              onChange={(e) => setSelectedMonth(Number(e.target.value))}              fontSize: '14px',
+
+              style={{              appearance: 'none',
+
+                flex: 1,              backgroundImage: 'url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3e%3cpolyline points=\'6 9 12 15 18 9\'%3e%3c/polyline%3e%3c/svg%3e")',
+
+                height: '40px',              backgroundRepeat: 'no-repeat',
+
+                padding: '8px 12px',              backgroundPosition: 'right 12px center',
+
+                backgroundColor: 'white',              backgroundSize: '16px'
+
+                border: '1px solid #e2e8f0',            }}
+
+                borderRadius: '6px',          >
+
+                color: '#1e293b',            <option value="yearly">Yearly</option>
+
+                fontSize: '14px',            <option value="monthly">Monthly</option>
+
+                appearance: 'none',          </select>
+
+                backgroundImage: 'url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3e%3cpolyline points=\'6 9 12 15 18 9\'%3e%3c/polyline%3e%3c/svg%3e")',
+
+                backgroundRepeat: 'no-repeat',          <select
+
+                backgroundPosition: 'right 12px center',            value={selectedYear}
+
+                backgroundSize: '16px'            onChange={(e) => setSelectedYear(Number(e.target.value))}
+
+              }}            style={{
+
+            >              flex: 1,
+
+              {Array.from({length: 12}, (_, i) => (              height: '40px',
+
+                <option key={i} value={i}>              padding: '8px 12px',
+
+                  {new Date(2000, i).toLocaleString('default', { month: 'long' })}              backgroundColor: 'white',
+
+                </option>              border: '1px solid #e2e8f0',
+
+              ))}              borderRadius: '6px',
+
+            </select>              color: '#1e293b',
+
+          )}              fontSize: '14px',
+
+        </div>              appearance: 'none',
+
+      </div>              backgroundImage: 'url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3e%3cpolyline points=\'6 9 12 15 18 9\'%3e%3c/polyline%3e%3c/svg%3e")',
+
+              backgroundRepeat: 'no-repeat',
+
+      {/* Content */}              backgroundPosition: 'right 12px center',
+
+      <div style={{ width: '100%' }}>              backgroundSize: '16px'
+
+        {loading ? (            }}
+
+          <div className="loading" style={{ textAlign: 'center', padding: '16px', color: '#64748b' }}>Loading...</div>          >
+
+        ) : data.length === 0 ? (            <option value={2025}>2025</option>
+
+          <div className="no-data" style={{ textAlign: 'center', padding: '16px', color: '#64748b' }}>No data</div>            <option value={2024}>2024</option>
+
+        ) : (            <option value={2023}>2023</option>
+
+          <ol style={{ width: '100%', padding: 0, margin: 0, listStyle: 'none' }}>          </select>
+
+            {data.map((item, index) => (
+
+              <li key={item.type} style={{          {period === 'monthly' && (
+
+                display: 'flex',            <select
+
+                justifyContent: 'space-between',              value={selectedMonth}
+
+                alignItems: 'center',              onChange={(e) => setSelectedMonth(Number(e.target.value))}
+
+                padding: '8px 0',              style={{
+
+                borderBottom: index < data.length - 1 ? '1px solid #e5e7eb' : 'none'                flex: 1,
+
+              }}>                height: '40px',
+
+                <span style={{ color: '#475569', fontSize: '14px' }}>{item.type}</span>                padding: '8px 12px',
+
+                <span style={{ color: '#1e293b', fontSize: '14px', fontWeight: 500 }}>{item.quantity}</span>                backgroundColor: 'white',
+
+              </li>                border: '1px solid #e2e8f0',
+
+            ))}                borderRadius: '6px',
+
+          </ol>                color: '#1e293b',
+
+        )}                fontSize: '14px',
+
+      </div>                appearance: 'none',
+
+    </div>                backgroundImage: 'url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3e%3cpolyline points=\'6 9 12 15 18 9\'%3e%3c/polyline%3e%3c/svg%3e")',
+
+  );                backgroundRepeat: 'no-repeat',
+
+};                backgroundPosition: 'right 12px center',
+
+                backgroundSize: '16px'
+
+export default SupportTypeTable;              }}
+            >
+              {Array.from({length: 12}, (_, i) => (
+                <option key={i} value={i}>
+                  {new Date(2000, i).toLocaleString('default', { month: 'long' })}
+                </option>
+              ))}
+            </select>
+          )}
+          </select>
+
+          {period === 'monthly' && (
+            <select
+              value={selectedMonth}
+              onChange={(e) => setSelectedMonth(Number(e.target.value))}
+              style={{
+                padding: '8px 12px',
+                borderRadius: 4,
+                border: '1px solid #ddd',
+                backgroundColor: 'white',
+                color: '#475569',
+                fontSize: '14px',
+                flex: 1
+              }}
+            >
+              {Array.from({ length: 12 }).map((_, i) => (
+                <option key={i} value={i}>
+                  {new Date(0, i).toLocaleString('en-US', { month: 'long' })}
+                </option>
+              ))}
+            </select>
+          )}
+        </div>
+      </div>
+      {loading ? (
+        <div className="loading" style={{ textAlign: 'center', padding: '16px', color: '#64748b' }}>Loading...</div>
+      ) : data.length === 0 ? (
+        <div className="no-data" style={{ textAlign: 'center', padding: '16px', color: '#64748b' }}>No data</div>
+      ) : (
+        <ol style={{ width: '100%', padding: 0, margin: 0, listStyle: 'none' }}>
+          {data.map((item, index) => (
+            <li key={item.type} style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              padding: '8px 0',
+              borderBottom: index < data.length - 1 ? '1px solid #e5e7eb' : 'none'
+            }}>
+              <span style={{ color: '#475569', fontSize: '14px' }}>{item.type}</span>
+              <span style={{ color: '#1e293b', fontSize: '14px', fontWeight: 500 }}>{item.quantity}</span>
+            </li>
+          ))}
+        </ol>
+      )}
+      </div>
+    </div>
+  );
+};
+
+export default SupportTypeTable;
